@@ -1,5 +1,4 @@
 <?php
-global $dbh;
 require_once __DIR__ . '/include.php';
 if ($_SERVER['REQUEST_METHOD'] === 'GET') {
     try{
