@@ -7,9 +7,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET') {
 FROM students LEFT JOIN students_groups ON students.id = students_groups.stud_id
 LEFT JOIN groups ON students_groups.group_id = groups.id WHERE students.deleted =0 AND (groups.deleted =0 OR groups.id IS NULL)";
         if ($id !== null) {
-            $sql .= "AND students.id = '$id'";
+            $sql .= "AND students.id = ?";
+            $stmt = $dbh->prepare($sql);
+            $stmt->execute([$id]);
+        }else {
+            $stmt = $dbh->query($sql);
         }
-        $stmt = $dbh->query($sql);
         $students = $stmt->fetchAll();
         if ($id !== null && empty($students)) {
             http_response_code(404);

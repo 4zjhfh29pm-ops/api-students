@@ -3,7 +3,7 @@ require_once __DIR__ . '/../include.php';
 if ($_SERVER['REQUEST_METHOD'] === 'GET') {
     $id = $_GET['id'] ?? null;
     try {
-        $sql = "SELECT id, name FROM groups WHERE deleted=0";
+        $sql = "SELECT id, name FROM groups WHERE deleted=0 ";
         if ($id !== null) {
             $sql .= "AND id = ?";
             $stmt = $dbh->prepare($sql);
