@@ -1,33 +1,28 @@
 <?php
-require_once __DIR__ . '/../include.php';
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $name = $_POST['name'] ?? null;
-    $groupid = $_POST['group_id'] ?? null;
-    if (empty($name)) {
-        http_response_code(400);
-        echo json_encode(['error' => 'Имя не может быть пустым']);
-        exit;
+
+require_once dirname(__DIR__) . '/include.php';
+
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+    sendFailure('Некорректный запрос', 405);
+}
+$name = getPostParam('name');
+$groupid = getPostParam('group_id');
+if (empty($name)) {
+    sendFailure('Имя не может быть пустым');
+}
+try {
+    $sql = file_get_contents(dirname(__DIR__) . '/sql/create_students_name.sql');
+    $stmt = $dbh->prepare($sql);
+    $stmt->execute([$name]);
+    $Newstud_id = $dbh->lastInsertId();
+    if (!empty($groupid)) {
+        $sql1 = file_get_contents(dirname(__DIR__) . '/sql/create_students_group.sql');
+        $stmtGroup = $dbh -> prepare($sql1);
+        $stmtGroup->execute([$Newstud_id, $groupid]);
     }
-    try{
-        $stmt = $dbh->prepare("INSERT INTO students (name) VALUES (?)");
-        $stmt->execute([$name]);
-        $Newstud_id = $dbh->lastInsertId();
-        if (!empty($groupid)) {
-            $stmtGroup = $dbh -> prepare("INSERT INTO students_groups (stud_id, group_id) VALUES (?, ?)");
-            $stmtGroup->execute([$Newstud_id, $groupid]);
-        }
-        http_response_code(201);
-        echo json_encode(['success' => 'Студент создан']);
-        exit;
-    } catch (PDOException $e) {
-        $log_message = "Ошибка создания студента " . $e->getMessage();
-        file_put_contents('/var/log/errors.log', $log_message . "\n", FILE_APPEND);
-        http_response_code(500);
-        echo json_encode(['error' => 'Ошибка сервера']);
-        exit;
-    }
-}else{
-    http_response_code(405);
-    echo json_encode(['error'=>'Некорректный запрос']);
-    exit;
+    sendSuccess();
+} catch (Exception $exception) {
+    $log_message = "Ошибка создания студента " . $exception->getMessage();
+    file_put_contents('/var/log/errors.log', $log_message . "\n", FILE_APPEND);
+    sendFailure('Ошибка сервера', 500);
 }
