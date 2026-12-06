@@ -21,7 +21,7 @@ try {
     }
     sendSuccess($students);
 } catch (Exception $exception) {
-    $log_message = "Ошибка получения данных " . $exception->getMessage();
-    file_put_contents('/var/log/errors.log', $log_message . "\n", FILE_APPEND);
+    $logMessage = "Ошибка получения данных " . $exception->getMessage();
+    file_put_contents('/var/log/errors.log', $logMessage . "\n", FILE_APPEND);
     sendFailure('Ошибка сервера', 500);
 }
