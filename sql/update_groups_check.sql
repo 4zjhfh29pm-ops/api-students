@@ -1,4 +1,4 @@
 SELECT id
-FROM groups
+FROM `groups`
 WHERE id = :id
 	AND deleted = 0

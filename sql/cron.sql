@@ -1,4 +1,4 @@
-UPDATE groups
+UPDATE `groups`
 SET deleted = 1
 WHERE deleted = 0
 	AND id NOT IN (

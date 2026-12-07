@@ -5,7 +5,7 @@ require_once dirname(__DIR__) . '/include.php';
 if ($_SERVER['REQUEST_METHOD'] !== 'GET') {
     sendFailure('Некорректный запрос', 405);
 }
-extract(checkAndPrepareParams($_GET, ['id'], []));
+extract(checkAndPrepareParams($_GET, [], ['id']));
 try {
     $sql = file_get_contents(dirname(__DIR__) . '/sql/read_groups.sql');
     if (!is_null($id)) {

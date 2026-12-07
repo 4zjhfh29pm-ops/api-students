@@ -1,3 +1,3 @@
-UPDATE groups
+UPDATE `groups`
 SET name = :name
 WHERE id = :id

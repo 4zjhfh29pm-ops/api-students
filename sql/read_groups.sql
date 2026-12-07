@@ -1,5 +1,5 @@
 SELECT
 	id,
 	name
-FROM groups
+FROM `groups`
 WHERE deleted = 0
