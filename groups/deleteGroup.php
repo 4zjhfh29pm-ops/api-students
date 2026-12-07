@@ -9,7 +9,7 @@ extract(checkAndPrepareParams($_POST, ['id'], []));
 try {
     $sql = file_get_contents(dirname(__DIR__) . '/sql/delete_groups.sql');
     $stmt = $dbh->prepare($sql);
-    $stmt->execute([$id]);
+    $stmt->execute(['id' => $id]);
     if ($stmt->rowCount() > 0) {
         sendSuccess();
     } else {

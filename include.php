@@ -44,7 +44,3 @@ function checkAndPrepareParams($data, $require, $optional) {
     }
     return $m;
 }
-
-function getGetParam($key, $default = null) {
-    return $_GET[$key] ?? $default;
-}

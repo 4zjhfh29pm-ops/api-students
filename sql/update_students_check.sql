@@ -1,4 +1,4 @@
 SELECT id
 FROM students
-WHERE id = ?
-	AND deleted =0;
+WHERE id = :id
+	AND deleted =0

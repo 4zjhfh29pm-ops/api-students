@@ -1,3 +1,3 @@
 INSERT
 INTO groups (name)
-VALUES (?);
+VALUES (:name)

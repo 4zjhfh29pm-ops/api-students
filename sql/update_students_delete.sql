@@ -1,3 +1,3 @@
 DELETE
 FROM students_groups
-WHERE stud_id = ?;
+WHERE stud_id = :id

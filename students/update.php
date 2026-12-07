@@ -9,20 +9,20 @@ extract(checkAndPrepareParams($_POST,['name', 'id'], ['groupId'] ));
 try {
     $sqlCheck = file_get_contents(dirname(__DIR__) . '/sql/update_students_check.sql');
     $stmtCheck = $dbh->prepare($sqlCheck);
-    $stmtCheck->execute([$id]);
+    $stmtCheck->execute(['id'=> $id]);
     if ($stmtCheck->rowCount() === 0) {
         sendFailure('Студент не найден', 404);
     }
     $sqlName = file_get_contents(dirname(__DIR__) . '/sql/update_students_name.sql');
     $stmtName = $dbh->prepare($sqlName);
-    $stmtName->execute([$name, $id]);
+    $stmtName->execute(['name' => $name, 'id' => $id]);
     if (!empty($groupId)) {
         $sqlDel = file_get_contents(dirname(__DIR__) . '/sql/update_students_delete.sql');
         $stmtDel = $dbh->prepare($sqlDel);
-        $stmtDel->execute([$id]);
+        $stmtDel->execute(['id' => $id]);
         $sql = file_get_contents(dirname(__DIR__) . '/sql/update_students_group.sql');
         $stmtGroup = $dbh->prepare($sql);
-        $stmtGroup->execute([$id, $groupId]);
+        $stmtGroup->execute(['id' => $id, 'groupId' => $groupId]);
     }
     sendSuccess();
 } catch (Exception $exception) {

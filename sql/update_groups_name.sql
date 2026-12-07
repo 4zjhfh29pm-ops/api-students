@@ -1,3 +1,3 @@
 UPDATE groups
-SET name = ?
-WHERE id = ?;
+SET name = :name
+WHERE id = :id
